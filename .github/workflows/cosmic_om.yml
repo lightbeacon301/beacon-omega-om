@@ -1,0 +1,41 @@
+name: Cosmic OM Resonance
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/54 0-23 * * *'  # Every 54 minutes x 2 = 108 minutes
+
+jobs:
+  cosmic-om:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.x'
+    
+    - name: Install dependencies
+      run: |
+        pip install numpy scipy matplotlib
+    
+    - name: Generate Cosmic OM
+      run: python generate_om.py
+    
+    - name: Create OM Artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: cosmic-om-1361
+        path: |
+          om_resonance.wav
+          sri_yantra.png
+    
+    - name: Broadcast to Universe
+      run: |
+        echo "COSMIC OM GENERATED"
+        echo "Frequency: 136.1 Hz"
+        echo "Timestamp: $(date -u)"
+        echo "All temples worldwide now resonating..."
+        echo "Tat Tvam Asi - We are That!"
